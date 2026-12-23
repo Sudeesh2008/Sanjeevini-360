@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1457a6">
+  <title>Sanjeevini 360 | Emergency Priority Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="demo-banner">DEMONSTRATION ONLY · No real emergency dispatch or traffic-signal control</div>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">S+</div><div><h1>Sanjeevini 360</h1><p data-en="Emergency priority coordination demo" data-kn="ತುರ್ತು ಆದ್ಯತಾ ಸಮನ್ವಯ ಮಾದರಿ">Emergency priority coordination demo</p></div></div>
+    <div class="header-actions">
+      <span class="demo-pill">DEMO</span>
+      <button id="langBtn" class="btn btn-outline" type="button">ಕನ್ನಡ</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div><p class="eyebrow" data-en="SMART EMERGENCY COORDINATION" data-kn="ಸ್ಮಾರ್ಟ್ ತುರ್ತು ಸಮನ್ವಯ">SMART EMERGENCY COORDINATION</p>
+        <h2 data-en="Help requests. Human verification. Clear decisions." data-kn="ಸಹಾಯ ವಿನಂತಿ. ಮಾನವ ಪರಿಶೀಲನೆ. ಸ್ಪಷ್ಟ ನಿರ್ಧಾರ.">Help requests. Human verification. Clear decisions.</h2>
+        <p data-en="A college project prototype showing how a request could move through driver, hospital and control-centre review." data-kn="ಚಾಲಕ, ಆಸ್ಪತ್ರೆ ಮತ್ತು ನಿಯಂತ್ರಣ ಕೇಂದ್ರದ ಪರಿಶೀಲನೆಯ ಮೂಲಕ ವಿನಂತಿ ಹೇಗೆ ಸಾಗಬಹುದು ಎಂಬುದನ್ನು ತೋರಿಸುವ ಕಾಲೇಜು ಯೋಜನೆಯ ಮಾದರಿ.">A college project prototype showing how a request could move through driver, hospital and control-centre review.</p>
+      </div>
+      <div class="hero-stat"><span class="pulse"></span><div><strong id="activeCount">0</strong><small data-en="Demo requests" data-kn="ಮಾದರಿ ವಿನಂತಿಗಳು">Demo requests</small></div></div>
+    </section>
+
+    <nav class="tabs" aria-label="Main sections">
+      <button class="tab active" data-tab="driver" data-en="Driver request" data-kn="ಚಾಲಕರ ವಿನಂತಿ">Driver request</button>
+      <button class="tab" data-tab="hospital" data-en="Hospital review" data-kn="ಆಸ್ಪತ್ರೆ ಪರಿಶೀಲನೆ">Hospital review</button>
+      <button class="tab" data-tab="control" data-en="Control centre" data-kn="ನಿಯಂತ್ರಣ ಕೇಂದ್ರ">Control centre</button>
+      <button class="tab" data-tab="status" data-en="Track status" data-kn="ಸ್ಥಿತಿ ಪರಿಶೀಲನೆ">Track status</button>
+    </nav>
+
+    <section id="driver" class="panel active">
+      <div class="panel-heading"><div><p class="eyebrow">01 · DRIVER PORTAL</p><h3 data-en="Submit a demo request" data-kn="ಮಾದರಿ ವಿನಂತಿ ಸಲ್ಲಿಸಿ">Submit a demo request</h3><p class="muted" data-en="Use fictional details only. Do not enter real patient information." data-kn="ಕಾಲ್ಪನಿಕ ವಿವರಗಳನ್ನು ಮಾತ್ರ ಬಳಸಿ. ನಿಜವಾದ ರೋಗಿಯ ಮಾಹಿತಿಯನ್ನು ನಮೂದಿಸಬೇಡಿ.">Use fictional details only. Do not enter real patient information.</p></div><span class="step">01 / 03</span></div>
+      <form id="requestForm" class="form-grid">
+        <label><span data-en="Driver name" data-kn="ಚಾಲಕರ ಹೆಸರು">Driver name</span><input id="driverName" required maxlength="50" placeholder="e.g. Demo Driver"></label>
+        <label><span data-en="Vehicle number (fictional)" data-kn="ವಾಹನ ಸಂಖ್ಯೆ (ಕಾಲ್ಪನಿಕ)">Vehicle number (fictional)</span><input id="vehicleNo" required maxlength="20" placeholder="e.g. DEMO-001"></label>
+        <label><span data-en="Request type" data-kn="ವಿನಂತಿಯ ಪ್ರಕಾರ">Request type</span><select id="requestType"><option value="Ambulance">Ambulance</option><option value="Private vehicle with patient">Private vehicle with patient</option></select></label>
+        <label><span data-en="Destination hospital (demo)" data-kn="ಗಮ್ಯ ಆಸ್ಪತ್ರೆ (ಮಾದರಿ)">Destination hospital (demo)</span><input id="hospitalName" required maxlength="60" placeholder="e.g. Demo General Hospital"></label>
+        <label class="full"><span data-en="Demo pickup location" data-kn="ಮಾದರಿ ಪಿಕಪ್ ಸ್ಥಳ">Demo pickup location</span><input id="location" required maxlength="100" placeholder="e.g. College Main Gate, Hubballi"></label>
+        <label class="full"><span data-en="Short reason (no sensitive details)" data-kn="ಸಂಕ್ಷಿಪ್ತ ಕಾರಣ (ಸೂಕ್ಷ್ಮ ವಿವರ ಬೇಡ)">Short reason (no sensitive details)</span><textarea id="reason" rows="2" maxlength="180" placeholder="Demo emergency transport request"></textarea></label>
+        <div class="form-note full"><strong data-en="Verification required" data-kn="ಪರಿಶೀಲನೆ ಅಗತ್ಯ">Verification required</strong><span data-en="Submitting a request does not grant priority. A hospital reviewer and control-centre reviewer must approve it in this simulation." data-kn="ವಿನಂತಿ ಸಲ್ಲಿಸುವುದರಿಂದ ಆದ್ಯತೆ ಸಿಗುವುದಿಲ್ಲ. ಈ ಮಾದರಿಯಲ್ಲಿ ಆಸ್ಪತ್ರೆ ಮತ್ತು ನಿಯಂತ್ರಣ ಕೇಂದ್ರದ ಪರಿಶೀಲಕರು ಅನುಮೋದಿಸಬೇಕು.">Submitting a request does not grant priority. A hospital reviewer and control-centre reviewer must approve it in this simulation.</span></div>
+        <div class="full form-actions"><button class="btn btn-primary" type="submit" data-en="Submit demo request" data-kn="ಮಾದರಿ ವಿನಂತಿ ಸಲ್ಲಿಸಿ">Submit demo request</button><button class="btn btn-light" id="fillDemo" type="button" data-en="Fill sample details" data-kn="ಮಾದರಿ ವಿವರ ತುಂಬಿ">Fill sample details</button></div>
+      </form>
+      <div id="formMessage" class="message" role="status"></div>
+      <p id="serviceMessage" class="muted" role="status">Connecting to shared demo backend…</p>
+    </section>
+
+    <section id="hospital" class="panel">
+      <div class="panel-heading"><div><p class="eyebrow">02 · HOSPITAL REVIEW</p><h3 data-en="Hospital verification queue" data-kn="ಆಸ್ಪತ್ರೆ ಪರಿಶೀಲನಾ ಪಟ್ಟಿ">Hospital verification queue</h3><p class="muted" data-en="Demo workflow: mark whether the request has been verified by an authorised hospital representative." data-kn="ಮಾದರಿ ಕಾರ್ಯವಿಧಾನ: ಅಧಿಕೃತ ಆಸ್ಪತ್ರೆ ಪ್ರತಿನಿಧಿಯಿಂದ ಪರಿಶೀಲನೆಯಾಗಿದೆ ಎಂದು ಗುರುತಿಸಿ.">Demo workflow: mark whether the request has been verified by an authorised hospital representative.</p></div><span class="step">02 / 03</span></div>
+      <div id="hospitalQueue" class="queue"></div>
+    </section>
+
+    <section id="control" class="panel">
+      <div class="panel-heading"><div><p class="eyebrow">03 · CONTROL CENTRE</p><h3 data-en="Control-centre decisions" data-kn="ನಿಯಂತ್ರಣ ಕೇಂದ್ರದ ನಿರ್ಧಾರಗಳು">Control-centre decisions</h3><p class="muted" data-en="Only hospital-verified demo requests appear here. Approval is simulated and does not affect real roads or signals." data-kn="ಆಸ್ಪತ್ರೆಯಿಂದ ಪರಿಶೀಲಿಸಲಾದ ಮಾದರಿ ವಿನಂತಿಗಳು ಮಾತ್ರ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ. ಅನುಮೋದನೆ ಕೇವಲ ಮಾದರಿ; ನೈಜ ರಸ್ತೆ ಅಥವಾ ಸಿಗ್ನಲ್ ಮೇಲೆ ಪರಿಣಾಮವಿಲ್ಲ.">Only hospital-verified demo requests appear here. Approval is simulated and does not affect real roads or signals.</p></div><span class="step">REVIEW</span></div>
+      <div id="controlQueue" class="queue"></div>
+    </section>
+
+    <section id="status" class="panel">
+      <div class="panel-heading"><div><p class="eyebrow">REQUEST TRACKING</p><h3 data-en="Track a request" data-kn="ವಿನಂತಿಯ ಸ್ಥಿತಿ ಪರಿಶೀಲಿಸಿ">Track a request</h3><p class="muted" data-en="Enter the demo request ID shown after submission." data-kn="ವಿನಂತಿ ಸಲ್ಲಿಸಿದ ನಂತರ ತೋರಿಸಲಾದ ಮಾದರಿ ಐಡಿಯನ್ನು ನಮೂದಿಸಿ.">Enter the demo request ID shown after submission.</p></div></div>
+      <div class="track-form"><input id="trackId" placeholder="e.g. SJ-123456"><button id="trackBtn" class="btn btn-primary" type="button" data-en="Check status" data-kn="ಸ್ಥಿತಿ ಪರಿಶೀಲಿಸಿ">Check status</button></div>
+      <div id="trackResult"></div>
+      <div class="divider"></div><h4 data-en="All demo requests" data-kn="ಎಲ್ಲಾ ಮಾದರಿ ವಿನಂತಿಗಳು">All demo requests</h4><div id="allRequests" class="queue"></div>
+    </section>
+
+    <footer><p><strong>Sanjeevini 360</strong> · IDT project prototype</p><p class="credit">Developed by <strong>Sudeesh</strong></p><p data-en="Not for real emergencies. In a real emergency in India, call 112 or contact local emergency services." data-kn="ನೈಜ ತುರ್ತು ಪರಿಸ್ಥಿತಿಗೆ ಬಳಸಬೇಡಿ. ಭಾರತದಲ್ಲಿ ನೈಜ ತುರ್ತು ಪರಿಸ್ಥಿತಿಯಲ್ಲಿ 112 ಗೆ ಕರೆ ಮಾಡಿ ಅಥವಾ ಸ್ಥಳೀಯ ತುರ್ತು ಸೇವೆಗಳನ್ನು ಸಂಪರ್ಕಿಸಿ.">Not for real emergencies. In a real emergency in India, call 112 or contact local emergency services.</p></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
