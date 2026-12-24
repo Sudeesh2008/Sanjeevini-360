@@ -46,6 +46,12 @@
         <div class="full form-actions"><button class="btn btn-primary" type="submit" data-en="Submit demo request" data-kn="ಮಾದರಿ ವಿನಂತಿ ಸಲ್ಲಿಸಿ">Submit demo request</button><button class="btn btn-light" id="fillDemo" type="button" data-en="Fill sample details" data-kn="ಮಾದರಿ ವಿವರ ತುಂಬಿ">Fill sample details</button></div>
       </form>
       <div id="formMessage" class="message" role="status"></div>
+      <div id="gpsControls" class="gps-controls" hidden>
+        <strong>Optional live GPS demo</strong>
+        <p class="muted">Share this phone's location with the Track Status view. Your browser will ask permission. Updates are sent about every 20 seconds.</p>
+        <div class="form-actions"><button id="startGps" class="btn btn-primary" type="button">Start location sharing</button><button id="stopGps" class="btn btn-light" type="button">Stop sharing</button></div>
+        <p id="gpsMessage" class="muted" role="status"></p>
+      </div>
       <p id="serviceMessage" class="muted" role="status">Connecting to shared demo backend…</p>
     </section>
 

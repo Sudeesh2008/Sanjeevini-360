@@ -20,14 +20,18 @@ No Neon, Supabase, or other external database account is required. Vercel Blob i
 3. Control-centre reviewer selects **Approve demo priority** or **Reject**.
 4. Track the request using its generated `SJ-xxxxxx` ID.
 
-The page refreshes the shared request list periodically. The API supports GET, POST, and PATCH at `/api/requests`.
+The page refreshes the shared request list every 20 seconds while visible. The API supports GET, POST, and PATCH at `/api/requests`.
+
+## Optional GPS classroom demonstration
+
+After submitting a fictional request, the driver can select **Start location sharing** and allow the browser location permission. The latest coordinates are shown on the Track Status map. Select **Stop sharing** to stop browser updates and clear the stored demo coordinates. Location updates are sent about every 20 seconds. The browser may require location permission and a secure HTTPS page.
 
 ## Important limitations
 
 - This is an educational simulation only. Use fictional names, vehicle numbers, locations, and reasons. Do not enter real patient or personal information.
 - The three role screens are demonstration workflow tabs, **not secure authenticated roles**. Anyone with the demo URL can submit requests and use the review buttons. Do not use this package for real operations or sensitive data.
 - Vercel Blob stores the shared demo records. The simple JSON-file approach is suitable only for a small classroom demonstration with low simultaneous activity; it is not a production database or dispatch system.
-- No real GPS, hospital verification, emergency dispatch, traffic-signal control, or connection to public authorities is implemented.
+- GPS is implemented only as an optional, consent-based classroom location-sharing demonstration using the device browser location permission and an OpenStreetMap view. It is not continuous background tracking and is not suitable for real ambulance tracking. No real hospital verification, emergency dispatch, traffic-signal control, or connection to public authorities is implemented.
 - In a real emergency in India, call 112 or contact local emergency services.
 
 
